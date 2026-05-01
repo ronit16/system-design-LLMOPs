@@ -1,4 +1,5 @@
-export default function Tip({ color, text }) {
+export default function Tip({ color, text, theme }) {
+  const isDark = theme === "dark";
   return (
     <div style={{
       margin: "20px 0 0",
@@ -7,7 +8,7 @@ export default function Tip({ color, text }) {
       borderLeft: `3px solid ${color}40`,
       borderRadius: "0 8px 8px 0",
       fontSize: 12,
-      color: "#888",
+      color: isDark ? "#888" : "#666",
       lineHeight: 1.6,
       fontStyle: "italic",
     }}>

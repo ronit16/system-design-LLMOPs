@@ -1,16 +1,24 @@
-export default function PhaseTab({ phase, index, isActive, completedTopics, onClick }) {
+export default function PhaseTab({ phase, index, isActive, completedTopics, onClick, theme }) {
+  const isDark = theme === "dark";
+  const bg = isActive
+    ? `${phase.color}10`
+    : (isDark ? "#12121a" : "#ffffff");
+  const border = isActive ? `${phase.color}40` : (isDark ? "#1e1e2a" : "#e0e0ea");
+  const titleColor = isActive ? phase.color : (isDark ? "#888" : "#999");
+  const subtitleColor = isDark ? "#555" : "#aaa";
+  const doneColor = isDark ? "#444" : "#ccc";
+
   const phaseTopics = phase.sections.flatMap((s) => s.topics);
-  const phaseDone = phaseTopics.filter((_, ti) =>
-    completedTopics[`${phase.id}-${ti}`]
-  ).length;
+  const phaseDone = phaseTopics.filter((_, ti) => completedTopics[`${phase.id}-${ti}`]).length;
 
   return (
     <button
       onClick={() => onClick(index)}
+      className="phase-tab"
       style={{
         padding: "12px 8px",
-        background: isActive ? `${phase.color}10` : "#12121a",
-        border: `1px solid ${isActive ? `${phase.color}40` : "#1e1e2a"}`,
+        background: bg,
+        border: `1px solid ${border}`,
         borderRadius: 8,
         cursor: "pointer",
         textAlign: "left",
@@ -33,7 +41,7 @@ export default function PhaseTab({ phase, index, isActive, completedTopics, onCl
       <div style={{
         fontSize: 12,
         fontWeight: 600,
-        color: isActive ? phase.color : "#888",
+        color: titleColor,
         fontFamily: "'Space Grotesk', sans-serif",
         whiteSpace: "nowrap",
         overflow: "hidden",
@@ -41,14 +49,11 @@ export default function PhaseTab({ phase, index, isActive, completedTopics, onCl
       }}>
         {phase.title}
       </div>
-      <div style={{ fontSize: 10, color: "#555", marginTop: 2 }}>{phase.subtitle}</div>
+      <div style={{ fontSize: 10, color: subtitleColor, marginTop: 2, fontFamily: "'Space Grotesk', sans-serif" }}>
+        {phase.subtitle}
+      </div>
       {phaseTopics.length > 0 && (
-        <div style={{
-          fontSize: 9,
-          color: "#444",
-          marginTop: 6,
-          fontVariantNumeric: "tabular-nums",
-        }}>
+        <div style={{ fontSize: 9, color: doneColor, marginTop: 6, fontVariantNumeric: "tabular-nums" }}>
           {phaseDone}/{phaseTopics.length} done
         </div>
       )}
